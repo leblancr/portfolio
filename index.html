@@ -23,20 +23,47 @@
         <h2>Featured Projects</h2>
         <div class="project-grid">
 
-            <!-- AI Backend Platform -->
+
+            <!-- AI Document Platform -->
             <div class="project-card">
-                <h3>AI Backend Platform</h3>
-                <p>Python | FastAPI | PostgreSQL | pgvector | Ollama | RAG</p>
+                <a href="#ai-screenshot">
+                    <img src="images/ai-document-platform.png"
+                         alt="AI Document Platform showing document upload, AI answers, and source citations">
+                </a>
+
+                <div id="ai-screenshot" class="image-modal">
+                    <a href="#" class="image-modal-backdrop" aria-label="Close image"></a>
+                    <div class="image-modal-content">
+                        <a href="#" class="image-modal-close" aria-label="Close">&times;</a>
+                        <img src="images/ai-document-platform.png"
+                             alt="AI Document Platform enlarged screenshot">
+                    </div>
+                </div>
+
+                <h3>AI Document Platform</h3>                <p>
+                    Python | FastAPI | PostgreSQL | pgvector | React |
+                    Hybrid Search | RAG | AI Tool Calling
+                </p>
                 <p>
-                    An AI-powered document knowledge platform featuring document
-                    ingestion, text chunking, vector embeddings, semantic search,
-                    and retrieval-augmented question answering. Integrates local
-                    language models and evaluates answer quality, source attribution,
-                    and the ability to abstain when information is unavailable.
+                    An AI-powered document knowledge application built with
+                    FastAPI and React. Upload documents, extract and chunk text,
+                    generate embeddings, and retrieve relevant information using
+                    hybrid vector and PostgreSQL full-text search. Ask questions
+                    and receive grounded answers with source citations. Features
+                    AI tool calling, automated RAG evaluation, and the ability
+                    to recognize when information is unavailable.
+                </p>
+                <p>
+                    <strong>Test results:</strong> 45 backend tests passed.
+                    RAG evaluation: 4/4 tests passed.
                 </p>
                 <div class="project-links">
+                    <a href="https://skyebeau.com/ai-backend-platform-react/"
+                       target="_blank" rel="noopener noreferrer">Live Demo</a>
                     <a href="https://github.com/leblancr/ai-backend-platform"
-                       target="_blank" rel="noopener noreferrer">GitHub</a>
+                       target="_blank" rel="noopener noreferrer">Backend Source</a>
+                    <a href="https://github.com/leblancr/ai-backend-platform-react"
+                       target="_blank" rel="noopener noreferrer">React Source</a>
                 </div>
             </div>
 
