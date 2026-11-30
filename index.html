@@ -7,6 +7,7 @@
     <meta name="description"
           content="Backend engineer specializing in Python, FastAPI, PostgreSQL, AI applications, and Elixir.">
     <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <header>
@@ -21,117 +22,16 @@
 <main>
     <section>
         <h2>Featured Projects</h2>
-        <div class="project-grid">
-
-
-            <!-- AI Document Platform -->
-            <div class="project-card">
-                <a href="#ai-screenshot">
-                    <img src="images/ai-document-platform.png"
-                         alt="AI Document Platform showing document upload, AI answers, and source citations">
-                </a>
-
-                <h3>AI Document Platform</h3>                <p>
-                    Python | FastAPI | PostgreSQL | pgvector | React |
-                    Hybrid Search | RAG | AI Tool Calling
-                </p>
-                <p>
-                    An AI-powered document knowledge application built with
-                    FastAPI and React. Upload documents, extract and chunk text,
-                    generate embeddings, and retrieve relevant information using
-                    hybrid vector and PostgreSQL full-text search. Ask questions
-                    and receive grounded answers with source citations. Features
-                    AI tool calling, automated RAG evaluation, and the ability
-                    to recognize when information is unavailable.
-                </p>
-                <p>
-                    <strong>Test results:</strong> 45 backend tests passed.
-                    RAG evaluation: 4/4 tests passed.
-                </p>
-                <div class="project-links">
-                    <a href="https://skyebeau.com/ai-backend-platform-react/"
-                       target="_blank" rel="noopener noreferrer">Live Demo</a>
-                    <a href="https://github.com/leblancr/ai-backend-platform"
-                       target="_blank" rel="noopener noreferrer">Backend Source</a>
-                    <a href="https://github.com/leblancr/ai-backend-platform-react"
-                       target="_blank" rel="noopener noreferrer">React Source</a>
-                </div>
-            </div>
-
-            <!-- Crypto Charts -->
-            <div class="project-card">
-                <a href="#crypto-screenshot">
-                    <img src="images/crypto-charts.png" alt="Crypto Charts application screenshot">
-                </a>
-                <h3>Crypto Charts</h3>
-                <p>FastAPI | PostgreSQL | React | Svelte | Chart.js</p>
-                <p>
-                    A cryptocurrency tracking application with JWT authentication,
-                    user accounts, saved watchlists, live price charts, and an AI assistant.
-                    The AI assistant uses tool calling to analyze market movers, individual
-                    cryptocurrencies, and historical price performance.
-                    Features an independent FastAPI backend and separately developed
-                    React and Svelte frontends.
-                </p>
-                <div class="project-links">
-                    <a href="https://skyebeau.com/crypto-charts/" target="_blank"
-                       rel="noopener noreferrer">Live Demo</a>
-                    <a href="https://github.com/leblancr/crypto-charts-backend"
-                       target="_blank" rel="noopener noreferrer">Backend Source</a>
-                    <a href="https://github.com/leblancr/crypto-charts-react"
-                       target="_blank" rel="noopener noreferrer">React Source</a>
-                </div>
-            </div>
-
-            <!-- Django Application -->
-            <div class="project-card">
-                <img src="images/django-tutorial-render.png" alt="Django application screenshot">
-                <h3>Django Portfolio / Polls App</h3>
-                <p>Django | Python | PostgreSQL | HTML/CSS</p>
-                <p>
-                    A deployed Django application hosted on FreeBSD using Gunicorn
-                    and Nginx. Demonstrates relational data models, CRUD operations,
-                    templates, static assets, and production deployment.
-                </p>
-                <div class="project-links">
-                </div>
-            </div>
-
-            <!-- Elixir / Phoenix -->
-            <div class="project-card">
-                <h3>Blockchain Explorer & Charts</h3>
-                <p>Elixir | Phoenix | Blockchain | Cryptocurrency</p>
-                <p>
-                    An Elixir and Phoenix application that retrieves live blockchain
-                    blocks and provides live charts for Bitcoin, Ethereum, and the
-                    top 50 cryptocurrencies.
-                </p>
-            </div>
-        </div>
-
-        <div id="ai-screenshot" class="image-modal">
-            <a href="#" class="image-modal-backdrop" aria-label="Close image"></a>
-            <div class="image-modal-content">
-                <a href="#" class="image-modal-close" aria-label="Close">&times;</a>
-                <img src="images/ai-document-platform.png"
-                     alt="AI Document Platform enlarged screenshot">
-            </div>
-        </div>
-
-        
-
-    
-        <div id="crypto-screenshot" class="image-modal">
-            <a href="#" class="image-modal-backdrop" aria-label="Close image"></a>
-            <div class="image-modal-content">
-                <a href="#" class="image-modal-close" aria-label="Close">&times;</a>
-                <img src="images/crypto-charts.png"
-                     alt="Crypto Charts enlarged screenshot">
-            </div>
-        </div>
-
+        <div id="project-grid" class="project-grid"></div>
     </section>
 </main>
+
+<dialog id="screenshot-dialog" class="screenshot-dialog">
+    <button class="screenshot-close" type="button" aria-label="Close screenshot">
+        &times;
+    </button>
+    <img id="screenshot-image" src="" alt="">
+</dialog>
 
 <footer>
     <p>
