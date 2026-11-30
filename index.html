@@ -31,15 +31,6 @@
                          alt="AI Document Platform showing document upload, AI answers, and source citations">
                 </a>
 
-                <div id="ai-screenshot" class="image-modal">
-                    <a href="#" class="image-modal-backdrop" aria-label="Close image"></a>
-                    <div class="image-modal-content">
-                        <a href="#" class="image-modal-close" aria-label="Close">&times;</a>
-                        <img src="images/ai-document-platform.png"
-                             alt="AI Document Platform enlarged screenshot">
-                    </div>
-                </div>
-
                 <h3>AI Document Platform</h3>                <p>
                     Python | FastAPI | PostgreSQL | pgvector | React |
                     Hybrid Search | RAG | AI Tool Calling
@@ -69,12 +60,16 @@
 
             <!-- Crypto Charts -->
             <div class="project-card">
-                <img src="images/crypto-charts.png" alt="Crypto Charts application screenshot">
+                <a href="#crypto-screenshot">
+                    <img src="images/crypto-charts.png" alt="Crypto Charts application screenshot">
+                </a>
                 <h3>Crypto Charts</h3>
                 <p>FastAPI | PostgreSQL | React | Svelte | Chart.js</p>
                 <p>
                     A cryptocurrency tracking application with JWT authentication,
-                    user accounts, saved watchlists, and live price charts.
+                    user accounts, saved watchlists, live price charts, and an AI assistant.
+                    The AI assistant uses tool calling to analyze market movers, individual
+                    cryptocurrencies, and historical price performance.
                     Features an independent FastAPI backend and separately developed
                     React and Svelte frontends.
                 </p>
@@ -112,8 +107,29 @@
                     top 50 cryptocurrencies.
                 </p>
             </div>
-
         </div>
+
+        <div id="ai-screenshot" class="image-modal">
+            <a href="#" class="image-modal-backdrop" aria-label="Close image"></a>
+            <div class="image-modal-content">
+                <a href="#" class="image-modal-close" aria-label="Close">&times;</a>
+                <img src="images/ai-document-platform.png"
+                     alt="AI Document Platform enlarged screenshot">
+            </div>
+        </div>
+
+        
+
+    
+        <div id="crypto-screenshot" class="image-modal">
+            <a href="#" class="image-modal-backdrop" aria-label="Close image"></a>
+            <div class="image-modal-content">
+                <a href="#" class="image-modal-close" aria-label="Close">&times;</a>
+                <img src="images/crypto-charts.png"
+                     alt="Crypto Charts enlarged screenshot">
+            </div>
+        </div>
+
     </section>
 </main>
 
