@@ -9,7 +9,7 @@ export const projects = [
             { label: "Test results:", text: "45 backend tests passed. RAG evaluation: 4/4 tests passed." }
         ],
         links: [
-            { label: "Live Demo", url: "https://skyebeau.com/ai-document-platform/" },
+            { label: "Live Demo", url: "/ai-document-platform/" },
             { label: "Backend Source", url: "https://github.com/leblancr/ai-document-platform/tree/main/backend" },
             { label: "React Source", url: "https://github.com/leblancr/ai-document-platform/tree/main/frontend" }
         ]
@@ -21,7 +21,7 @@ export const projects = [
         technologies: "FastAPI | PostgreSQL | React | Svelte | Chart.js",
         description: "A cryptocurrency tracking application with JWT authentication, user accounts, saved watchlists, live price charts, and an AI assistant. The AI assistant uses tool calling to analyze market movers, individual cryptocurrencies, and historical price performance. Features an independent FastAPI backend and separately developed React and Svelte frontends.",
         links: [
-            { label: "Live Demo", url: "https://skyebeau.com/crypto-charts/" },
+            { label: "Live Demo", url: "/crypto-charts/" },
             { label: "Backend Source", url: "https://github.com/leblancr/crypto-charts-backend" },
             { label: "React Source", url: "https://github.com/leblancr/crypto-charts-react" }
         ]
@@ -33,7 +33,7 @@ export const projects = [
         technologies: "Django | Python | PostgreSQL | HTML/CSS",
         description: "A deployed Django application hosted on FreeBSD using Gunicorn and Nginx. Demonstrates relational data models, CRUD operations, templates, static assets, and production deployment.",
         links: [
-            { label: "Live Demo", url: "https://skyebeau.com/polls/" },
+            { label: "Live Demo", url: "/polls/" },
             { label: "Source", url: "https://github.com/leblancr/django-apps" }
         ]
     },
