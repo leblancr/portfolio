@@ -9,9 +9,9 @@ export const projects = [
             { label: "Test results:", text: "45 backend tests passed. RAG evaluation: 4/4 tests passed." }
         ],
         links: [
-            { label: "Live Demo", url: "https://skyebeau.com/ai-backend-platform-react/" },
-            { label: "Backend Source", url: "https://github.com/leblancr/ai-backend-platform" },
-            { label: "React Source", url: "https://github.com/leblancr/ai-backend-platform-react" }
+            { label: "Live Demo", url: "https://skyebeau.com/ai-document-platform/" },
+            { label: "Backend Source", url: "https://github.com/leblancr/ai-document-platform/tree/main/backend" },
+            { label: "React Source", url: "https://github.com/leblancr/ai-document-platform/tree/main/frontend" }
         ]
     },
     {
@@ -41,6 +41,8 @@ export const projects = [
         title: "Blockchain Explorer & Charts",
         technologies: "Elixir | Phoenix | Blockchain | Cryptocurrency",
         description: "An Elixir and Phoenix application that retrieves live blockchain blocks and provides live charts for Bitcoin, Ethereum, and the top 50 cryptocurrencies.",
-        links: []
+        links: [
+            { label: "Source", url: "https://github.com/leblancr/crypto-realtime" }
+        ]
     }
 ];
