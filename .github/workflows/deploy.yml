@@ -36,6 +36,9 @@ jobs:
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
-          test -f index.html && test -f style.css && test -d images
+          test -f index.html
+          test -f style.css
+          test -d js
+          test -d images
           scp index.html style.css "ilya@${VPS_HOST}:/var/www/"
-          scp -r images "ilya@${VPS_HOST}:/var/www/"
+          scp -r js images "ilya@${VPS_HOST}:/var/www/"
