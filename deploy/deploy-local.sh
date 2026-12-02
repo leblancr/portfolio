@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WEBROOT=/var/www
+WEBROOT=/var/www/portfolio
 
 for file in index.html style.css js/projects.js; do
     test -f "$ROOT/$file" || {
@@ -44,7 +44,7 @@ sudo rsync -a --delete --chown=root:root \
     "$ROOT/images/" "$WEBROOT/images/"
 
 echo "Checking Portfolio through Nginx..."
-curl -fsS http://127.0.0.1/ >/dev/null
+curl -fsS http://127.0.0.1/portfolio/ >/dev/null
 
 echo "Portfolio local deployment successful."
 echo "URL: http://127.0.0.1/"

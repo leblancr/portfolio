@@ -2,12 +2,13 @@ name: Deploy Portfolio
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
   group: deploy-portfolio
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -16,32 +17,41 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Configure SSH
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
-          test -n "$VPS_HOST"
-          test -n "$VPS_SSH_KEY"
-          install -d -m 700 ~/.ssh
-          printf '%s' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null
           ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
 
-      - name: Upload site
+      - name: Upload and install Portfolio
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
+          DEPLOY_DIR: /tmp/portfolio-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          test -f index.html
-          test -f style.css
+          set -euo pipefail
+
+          test -s index.html
+          test -s style.css
           test -d js
           test -d images
-          scp index.html style.css "${VPS_USER}@${VPS_HOST}:/var/www/"
-          ssh "${VPS_USER}@${VPS_HOST}" 'mkdir -p /var/www/js /var/www/images'
-          scp -r js/. "${VPS_USER}@${VPS_HOST}:/var/www/js/"
-          scp -r images/. "${VPS_USER}@${VPS_HOST}:/var/www/images/"
+
+          ssh "${VPS_USER}@${VPS_HOST}" "mkdir -p '${DEPLOY_DIR}'"
+          scp -r index.html style.css js images \
+            "${VPS_USER}@${VPS_HOST}:${DEPLOY_DIR}/"
+
+          ssh "${VPS_USER}@${VPS_HOST}" "
+            set -e
+            sudo install -d -o root -g root /var/www/portfolio
+            sudo rsync -a --delete --chown=root:root \
+              '${DEPLOY_DIR}/' /var/www/portfolio/
+            sudo test -s /var/www/portfolio/index.html
+            rm -rf '${DEPLOY_DIR}'
+          "
