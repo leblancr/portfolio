@@ -31,20 +31,32 @@ if grep -Eq 'https?://skyebeau\.com/(ai-document-platform|crypto-charts|polls)/'
     exit 1
 fi
 
-echo "Deploying Portfolio files to $WEBROOT..."
+echo
+echo "========== PORTFOLIO LOCAL DEPLOYMENT =========="
+echo "Source:      $ROOT"
+echo "Destination: $WEBROOT"
+echo
+echo "[1/4] Creating destination directories..."
 
 sudo install -d -o root -g root "$WEBROOT/js" "$WEBROOT/images"
+echo "[2/4] Installing index.html and style.css..."
 sudo install -o root -g root -m 0644 \
     "$ROOT/index.html" "$ROOT/style.css" "$WEBROOT/"
 
-sudo rsync -a --delete --chown=root:root \
+echo "[3/4] Synchronizing JavaScript files..."
+sudo rsync -a --delete --itemize-changes --stats --chown=root:root \
     "$ROOT/js/" "$WEBROOT/js/"
 
-sudo rsync -a --delete --chown=root:root \
+echo "Synchronizing image files..."
+sudo rsync -a --delete --itemize-changes --stats --chown=root:root \
     "$ROOT/images/" "$WEBROOT/images/"
 
-echo "Checking Portfolio through Nginx..."
-curl -fsS http://127.0.0.1/portfolio/ >/dev/null
+echo
+echo "[4/4] Checking Portfolio through Nginx..."
+curl -fsS -o /dev/null -w "HTTP status: %{http_code}\nContent type: %{content_type}\n" http://127.0.0.1/portfolio/
 
-echo "Portfolio local deployment successful."
-echo "URL: http://127.0.0.1/"
+echo
+echo "========== DEPLOYMENT COMPLETE =========="
+echo "Installed files: $WEBROOT"
+echo "Website:         http://127.0.0.1/portfolio/"
+echo "========================================="

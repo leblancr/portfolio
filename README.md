@@ -64,5 +64,49 @@ Refresh the browser after saving changes.
 
 Public website: https://skyebeau.com/
 
-Local changes do not automatically update the deployed website.
-Deployment must be performed separately.
+Local changes do not automatically update the public website. Local and VPS deployment are separate.
+
+### Local preview
+
+For a temporary development preview, run:
+
+    cd ~/projects/portfolio
+    python -m http.server 8000
+
+Open http://localhost:8000/. Stop the server with Ctrl+C.
+
+### Local deployment — Arch Linux
+
+To install the current working tree on the local workstation, run:
+
+    cd ~/projects/portfolio
+    deploy/deploy-local.sh
+
+The script validates the required Portfolio files and project URLs, installs the site under `/var/www/portfolio/`, synchronizes the JavaScript and image directories, and checks the Nginx response.
+
+Local URL: http://localhost/portfolio/
+
+### VPS deployment — GitHub Actions
+
+Push changes to the `main` branch:
+
+    git add .
+    git commit -m "Describe the Portfolio changes"
+    git push origin main
+
+The workflow at `.github/workflows/deploy.yml` deploys the Portfolio to `/var/www/portfolio/` on the VPS. It also supports manual execution through the GitHub Actions tab.
+
+Required GitHub repository secrets:
+
+- `VPS_HOST`
+- `VPS_USER`
+- `VPS_SSH_KEY`
+
+The workflow transfers the site over SSH and installs it with root ownership. It does not run the local deployment script.
+
+### Web directory layout
+
+    /var/www/
+    ├── portfolio/
+    ├── crypto-charts/
+    └── other applications/
