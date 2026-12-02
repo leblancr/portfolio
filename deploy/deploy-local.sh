@@ -1,24 +1,50 @@
-for path in /ai-document-platform/ /crypto-charts/ /polls/; do
-    grep -Fq "$path" /tmp/portfolio-local-projects.js || {
-        echo "ERROR: Missing demo URL: $path"
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WEBROOT=/var/www
+
+for file in index.html style.css js/projects.js; do
+    test -f "$ROOT/$file" || {
+        echo "ERROR: Missing $ROOT/$file"
         exit 1
     }
 done
 
-if grep -Eq 'https?://skyebeau.com/(ai-document-platform|crypto-charts|polls)/' \
-    /tmp/portfolio-local-projects.js; then
-    echo "ERROR: Demo URLs should be relative."
-    exit 1
-fi
-for path in /ai-document-platform/ /crypto-charts/ /polls/; do
-    grep -Fq "$path" /tmp/portfolio-local-projects.js || {
-        echo "ERROR: Missing demo URL: $path"
+for dir in js images; do
+    test -d "$ROOT/$dir" || {
+        echo "ERROR: Missing $ROOT/$dir"
         exit 1
     }
 done
 
-if grep -Eq 'https?://skyebeau.com/(ai-document-platform|crypto-charts|polls)/' \
-    /tmp/portfolio-local-projects.js; then
-    echo "ERROR: Demo URLs should be relative."
+for path in /ai-document-platform/ /crypto-charts/ /polls/; do
+    grep -Fq "$path" "$ROOT/js/projects.js" || {
+        echo "ERROR: Missing project URL: $path"
+        exit 1
+    }
+done
+
+if grep -Eq 'https?://skyebeau\.com/(ai-document-platform|crypto-charts|polls)/' \
+    "$ROOT/js/projects.js"; then
+    echo "ERROR: Project URLs must be relative."
     exit 1
 fi
+
+echo "Deploying Portfolio files to $WEBROOT..."
+
+sudo install -d -o root -g root "$WEBROOT/js" "$WEBROOT/images"
+sudo install -o root -g root -m 0644 \
+    "$ROOT/index.html" "$ROOT/style.css" "$WEBROOT/"
+
+sudo rsync -a --delete --chown=root:root \
+    "$ROOT/js/" "$WEBROOT/js/"
+
+sudo rsync -a --delete --chown=root:root \
+    "$ROOT/images/" "$WEBROOT/images/"
+
+echo "Checking Portfolio through Nginx..."
+curl -fsS http://127.0.0.1/ >/dev/null
+
+echo "Portfolio local deployment successful."
+echo "URL: http://127.0.0.1/"

@@ -35,12 +35,13 @@ jobs:
       - name: Upload site
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
         run: |
           test -f index.html
           test -f style.css
           test -d js
           test -d images
-          scp index.html style.css "ilya@${VPS_HOST}:/var/www/"
-          ssh "ilya@${VPS_HOST}" 'mkdir -p /var/www/js /var/www/images'
-          scp -r js/. "ilya@${VPS_HOST}:/var/www/js/"
-          scp -r images/. "ilya@${VPS_HOST}:/var/www/images/"
+          scp index.html style.css "${VPS_USER}@${VPS_HOST}:/var/www/"
+          ssh "${VPS_USER}@${VPS_HOST}" 'mkdir -p /var/www/js /var/www/images'
+          scp -r js/. "${VPS_USER}@${VPS_HOST}:/var/www/js/"
+          scp -r images/. "${VPS_USER}@${VPS_HOST}:/var/www/images/"
