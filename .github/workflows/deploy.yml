@@ -41,4 +41,6 @@ jobs:
           test -d js
           test -d images
           scp index.html style.css "ilya@${VPS_HOST}:/var/www/"
-          scp -r js images "ilya@${VPS_HOST}:/var/www/"
+          ssh "ilya@${VPS_HOST}" 'mkdir -p /var/www/js /var/www/images'
+          scp -r js/. "ilya@${VPS_HOST}:/var/www/js/"
+          scp -r images/. "ilya@${VPS_HOST}:/var/www/images/"
