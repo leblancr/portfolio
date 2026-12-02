@@ -1,5 +1,5 @@
-import { projects } from "./projects.js";
-import { renderProjects } from "./render.js";
+import { projects } from "./projects.js?v=8e2fac35b821";
+import { renderProjects } from "./render.js?v=bc5e4b9dc9dc";
 
 const projectGrid = document.querySelector("#project-grid");
 const screenshotDialog = document.querySelector("#screenshot-dialog");
