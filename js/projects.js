@@ -38,10 +38,11 @@ export const projects = [
         ]
     },
     {
-        title: "Blockchain Explorer & Charts",
-        technologies: "Elixir | Phoenix | Blockchain | Cryptocurrency",
-        description: "An Elixir and Phoenix application that retrieves live blockchain blocks and provides live charts for Bitcoin, Ethereum, and the top 50 cryptocurrencies.",
+        title: "Crypto Realtime",
+        technologies: "Elixir | Phoenix | LiveView | Blockchain | Cryptocurrency",
+        description: "A real-time blockchain and cryptocurrency dashboard built with Elixir and Phoenix. Streams newly observed blockchain blocks and displays live charts for Bitcoin, Ethereum, and the top 50 cryptocurrencies.",
         links: [
+            { label: "Live Demo", url: "/crypto-realtime/" },
             { label: "Source", url: "https://github.com/leblancr/crypto-realtime" }
         ]
     }
