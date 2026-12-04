@@ -47,11 +47,5 @@ jobs:
           scp -r index.html style.css js images \
             "${VPS_USER}@${VPS_HOST}:${DEPLOY_DIR}/"
 
-          ssh "${VPS_USER}@${VPS_HOST}" "
-            set -e
-            sudo install -d -o root -g root /var/www/portfolio
-            sudo rsync -a --delete --chown=root:root \
-              '${DEPLOY_DIR}/' /var/www/portfolio/
-            sudo test -s /var/www/portfolio/index.html
-            rm -rf '${DEPLOY_DIR}'
-          "
+          ssh "${VPS_USER}@${VPS_HOST}" \
+            "sudo -n /usr/local/bin/portfolio-deploy '${DEPLOY_DIR}'"
