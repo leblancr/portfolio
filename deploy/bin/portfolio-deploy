@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+DEPLOY_DIR="${1:?Deployment directory required}"
+[[ "$DEPLOY_DIR" =~ ^/tmp/portfolio-[0-9]+-[0-9]+$ ]] || exit 2
+
+test -s "$DEPLOY_DIR/index.html"
+test -s "$DEPLOY_DIR/style.css"
+test -d "$DEPLOY_DIR/js"
+test -d "$DEPLOY_DIR/images"
+test -s "$DEPLOY_DIR/nginx/skyebeau.com"
+
+NGINX_CONF=/etc/nginx/sites-available/skyebeau.com
+NEW_LINK=/etc/nginx/sites-enabled/skyebeau.com
+OLD_LINK=/etc/nginx/sites-enabled/crypto-charts
+
+BACKUP=$(mktemp -d)
+HAD_CONFIG=0
+OLD_LINK_TARGET=$(readlink "$OLD_LINK" 2>/dev/null || true)
+NEW_LINK_TARGET=$(readlink "$NEW_LINK" 2>/dev/null || true)
+
+if [[ -e "$NGINX_CONF" ]]; then
+    cp -a "$NGINX_CONF" "$BACKUP/config"
+    HAD_CONFIG=1
+fi
+
+if [[ -n "$NEW_LINK_TARGET" ]]; then
+    cp -a "$NEW_LINK" "$BACKUP/new-link"
+fi
+
+rollback() {
+    rm -f "$NEW_LINK"
+
+    if [[ -n "$NEW_LINK_TARGET" ]]; then
+        cp -a "$BACKUP/new-link" "$NEW_LINK"
+    fi
+
+    if [[ -n "$OLD_LINK_TARGET" ]]; then
+        ln -s "$OLD_LINK_TARGET" "$OLD_LINK"
+    fi
+
+    if (( HAD_CONFIG )); then
+        cp -a "$BACKUP/config" "$NGINX_CONF"
+    else
+        rm -f "$NGINX_CONF"
+    fi
+
+    nginx -t && systemctl reload nginx || true
+}
+
+install -d -o root -g root /var/www/portfolio
+
+# Install website files only; never publish the nginx directory.
+rsync -a --delete --exclude='/nginx/' --chown=root:root \
+    "$DEPLOY_DIR/" /var/www/portfolio/
+
+test -s /var/www/portfolio/index.html
+
+install -o root -g root -m 644 \
+    "$DEPLOY_DIR/nginx/skyebeau.com" "$NGINX_CONF"
+
+# Replace the old site link before validating, avoiding duplicate servers.
+ln -sfn "$NGINX_CONF" "$NEW_LINK"
+rm -f "$OLD_LINK"
+
+if ! nginx -t; then
+    echo "Nginx validation failed; restoring previous configuration." >&2
+    rollback
+    exit 1
+fi
+
+if ! systemctl reload nginx; then
+    echo "Nginx reload failed; restoring previous configuration." >&2
+    rollback
+    exit 1
+fi
+
+rm -rf "$BACKUP" "$DEPLOY_DIR"
+echo "Portfolio and shared Nginx configuration deployed successfully."
