@@ -82,7 +82,7 @@ main {
     width: 100%;
     height: auto;
     max-height: 260px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 8px;
     border: 1px solid #444;
     margin-bottom: 15px;
@@ -177,7 +177,7 @@ footer a:hover {
     display: block;
     width: 100%;
     max-height: calc(85vh - 48px);
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .image-modal-close {
@@ -195,21 +195,26 @@ footer a:hover {
 .screenshot-trigger {
     display: block;
     width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     padding: 0;
     border: 0;
-    background: transparent;
+    border-radius: 8px;
+    background: #111;
     cursor: zoom-in;
+    margin-bottom: 15px;
 }
 
 .screenshot-trigger img {
     display: block;
     width: 100%;
-    height: auto;
-    max-height: 260px;
-    object-fit: contain;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: top center;
     border-radius: 8px;
     border: 1px solid #444;
-    margin-bottom: 15px;
+    margin: 0;
 }
 
 .screenshot-dialog {
@@ -233,7 +238,7 @@ footer a:hover {
     display: block;
     width: 100%;
     max-height: calc(85vh - 48px);
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .screenshot-close {
