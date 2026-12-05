@@ -39,6 +39,8 @@ export const projects = [
     },
     {
         title: "Crypto Realtime",
+        image: "images/crypto-realtime.png",
+        imageAlt: "Crypto Realtime live blockchain dashboard",
         technologies: "Elixir | Phoenix | LiveView | Blockchain | Cryptocurrency",
         description: "A real-time blockchain and cryptocurrency dashboard built with Elixir and Phoenix. Streams newly observed blockchain blocks and displays live charts for Bitcoin, Ethereum, and the top 50 cryptocurrencies.",
         links: [
