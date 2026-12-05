@@ -1,7 +1,7 @@
 export const projects = [
     {
         title: "AI Document Platform",
-        image: "images/ai-document-platform.png?v=8064965ccc20",
+        image: "images/ai-document-platform.png?v=c2a109e9b07b",
         imageAlt: "AI Document Platform showing document upload, AI answers, and source citations",
         technologies: "Python | FastAPI | PostgreSQL | pgvector | React | Hybrid Search | RAG | AI Tool Calling",
         description: "An AI-powered document knowledge application built with FastAPI and React. Upload documents, extract and chunk text, generate embeddings, and retrieve relevant information using hybrid vector and PostgreSQL full-text search. Ask questions and receive grounded answers with source citations. Features AI tool calling, automated RAG evaluation, and the ability to recognize when information is unavailable.",
@@ -16,7 +16,7 @@ export const projects = [
     },
     {
         title: "Crypto Charts",
-        image: "images/crypto-charts.png?v=bd3794645597",
+        image: "images/crypto-charts.png?v=2168c07c5289",
         imageAlt: "Crypto Charts application screenshot",
         technologies: "FastAPI | PostgreSQL | React | Svelte | Chart.js",
         description: "A cryptocurrency tracking application with JWT authentication, user accounts, saved watchlists, live price charts, and an AI assistant. The AI assistant uses tool calling to analyze market movers, individual cryptocurrencies, and historical price performance. Features an independent FastAPI backend and separately developed React and Svelte frontends.",
@@ -28,7 +28,7 @@ export const projects = [
     },
     {
         title: "Django Portfolio / Polls App",
-        image: "images/django-tutorial-render.png?v=973560f34b84",
+        image: "images/django-polls.png?v=a27b28305eca",
         imageAlt: "Django application screenshot",
         technologies: "Django | Python | PostgreSQL | HTML/CSS",
         description: "A deployed Django application hosted on FreeBSD using Gunicorn and Nginx. Demonstrates relational data models, CRUD operations, templates, static assets, and production deployment.",
@@ -39,7 +39,7 @@ export const projects = [
     },
     {
         title: "Crypto Realtime",
-        image: "images/crypto-realtime.png",
+        image: "images/crypto-realtime.png?v=f6da18713e8c",
         imageAlt: "Crypto Realtime live blockchain dashboard",
         technologies: "Elixir | Phoenix | LiveView | Blockchain | Cryptocurrency",
         description: "A real-time blockchain and cryptocurrency dashboard built with Elixir and Phoenix. Streams newly observed blockchain blocks and displays live charts for Bitcoin, Ethereum, and the top 50 cryptocurrencies.",
